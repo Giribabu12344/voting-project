@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vote Confirmation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        nav {
+            background: #1f2a55;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 70px auto;
+            background: white;
+            padding: 45px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .success {
+            font-size: 65px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            color: #555;
+            font-size: 17px;
+        }
+
+        .details {
+            background: #f4f6f8;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .details p {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+
+        .details strong {
+            color: #1f2a55;
+        }
+
+        .symbol {
+            display: inline-block;
+            background: #eef4ff;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 22px;
+            margin: 8px;
+            background: #1f2a55;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #111936;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'register' %}">Register Vote</a>
+        <a href="{% url 'results' %}">Results</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="success">✅</div>
+
+        <h1>Vote Registered Successfully!</h1>
+
+        <p class="message">
+            Your vote has been recorded successfully.
+        </p>
+
+        <div class="details">
+
+            <p>
+                <strong>Voter ID:</strong>
+                {{ voter_id }}
+            </p>
+
+            <p>
+                <strong>Voter Name:</strong>
+                {{ voter_name }}
+            </p>
+
+            <p>
+                <strong>Selected Candidate:</strong>
+                {{ candidate.name }}
+            </p>
+
+            <p>
+                <strong>Party:</strong>
+                {{ candidate.party }}
+            </p>
+
+            <p>
+                <strong>Symbol:</strong>
+
+                <span class="symbol">
+                    {{ candidate.symbol }}
+                </span>
+            </p>
+
+        </div>
+
+        <a href="{% url 'home' %}" class="button">
+            Go to Home
+        </a>
+
+        <a href="{% url 'results' %}" class="button">
+            View Results
+        </a>
+
+    </div>
+
+</body>
+
+</html>

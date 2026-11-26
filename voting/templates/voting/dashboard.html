@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Voter Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        nav {
+            background: #1f2a55;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 70px auto;
+            background: white;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            text-align: center;
+        }
+
+        h1 {
+            color: #222;
+            margin-bottom: 30px;
+        }
+
+        .voter-id {
+            background: #eef4ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .voter-id strong {
+            color: #1f2a55;
+            font-size: 22px;
+        }
+
+        .status {
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .voted {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .not-voted {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 25px;
+            margin: 8px;
+            background: #1f2a55;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #111936;
+        }
+
+        .logout {
+            background: #c62828;
+        }
+
+        .logout:hover {
+            background: #8e0000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'results' %}">Results</a>
+        <a href="{% url 'voter_logout' %}">Logout</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>👤 Voter Dashboard</h1>
+
+        <div class="voter-id">
+            Your Voter ID:
+            <br><br>
+            <strong>{{ voter_id }}</strong>
+        </div>
+
+        {% if has_voted %}
+
+            <div class="status voted">
+                ✅ You have already voted.
+            </div>
+
+        {% else %}
+
+            <div class="status not-voted">
+                ⚠️ You have not voted yet.
+            </div>
+
+            <a href="{% url 'register' %}" class="button">
+                🗳️ Cast Your Vote
+            </a>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{% url 'results' %}" class="button">
+            📊 View Election Results
+        </a>
+
+        <a href="{% url 'voter_logout' %}" class="button logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</body>
+
+</html>

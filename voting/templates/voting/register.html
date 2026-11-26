@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cast Your Vote</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        nav {
+            background: #1f2a55;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 850px;
+            max-width: 90%;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 30px;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .info {
+            text-align: center;
+            background: #eef4ff;
+            color: #1f2a55;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            font-size: 17px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1f2a55;
+        }
+
+        .candidate-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .candidates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .candidate-card {
+            position: relative;
+        }
+
+        .candidate-card input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .candidate-label {
+            display: block;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .candidate-label:hover {
+            border-color: #1f2a55;
+            background: #f7f9ff;
+        }
+
+        .candidate-card input:checked + .candidate-label {
+            border-color: #1f2a55;
+            background: #eef4ff;
+        }
+
+        .candidate-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1f2a55;
+            margin-bottom: 8px;
+        }
+
+        .candidate-party {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .candidate-symbol {
+            font-weight: bold;
+            color: #222;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            font-size: 19px;
+            background: #1f2a55;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #111936;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            color: #1f2a55;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'register' %}">Register Vote</a>
+        <a href="{% url 'results' %}">Results</a>
+        <a href="{% url 'voter_logout' %}">Logout</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>🗳️ Cast Your Vote</h1>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="info">
+            Enter your name and select your candidate.
+            <br>
+            Your Voter ID is securely taken from your login session.
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <label>Voter Name:</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter Voter Name"
+                required
+            >
+
+            <div class="candidate-title">
+                Select Candidate:
+            </div>
+
+            <div class="candidates">
+
+                {% for candidate in candidates %}
+
+                    <div class="candidate-card">
+
+                        <input
+                            type="radio"
+                            name="candidate"
+                            id="candidate{{ candidate.id }}"
+                            value="{{ candidate.id }}"
+                            required
+                        >
+
+                        <label
+                            for="candidate{{ candidate.id }}"
+                            class="candidate-label"
+                        >
+
+                            <div class="candidate-name">
+                                {{ candidate.name }}
+                            </div>
+
+                            <div class="candidate-party">
+                                Party: {{ candidate.party }}
+                            </div>
+
+                            <div class="candidate-symbol">
+                                Symbol: {{ candidate.symbol }}
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No candidates available.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="submit">
+                🗳️ Submit Vote
+            </button>
+
+        </form>
+
+        <div class="back">
+            <a href="{% url 'dashboard' %}">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
